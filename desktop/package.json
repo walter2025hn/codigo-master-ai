@@ -1,0 +1,24 @@
+{
+  "name": "codigo-master-ai-desktop",
+  "version": "0.1.0",
+  "description": "Captura local continua de transmisiones para Codigo Master AI",
+  "main": "main.js",
+  "author": "Codigo Master",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^37.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.codigomaster.ai.desktop",
+    "productName": "Codigo Master AI",
+    "directories": { "output": "dist" },
+    "files": ["**/*", "!dist/**"],
+    "win": { "target": ["nsis"], "artifactName": "Codigo-Master-AI-Setup-${version}.${ext}" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  }
+}
